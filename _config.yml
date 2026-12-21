@@ -1,17 +1,27 @@
 title: Sanjay Parajuli
-description: Notes on software & engineering — Python, web development, open source, and building things on the internet.
+description: Practical AI and backend engineering with Python. Tutorials, project write-ups and AI trends explained for developers.
 url: "https://parajulisanjay.com.np"
 baseurl: ""
 
 author:
   name: Sanjay Parajuli
-  bio: Software developer based in Kathmandu. Writing about Python, web development, and open source.
+  bio: Software developer based in Kathmandu. Writing about AI, Python, web development, and open source.
 
 permalink: /posts/:slug/
 
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
+
+twitter:
+  card: summary_large_image
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/sanjay-parajuli.jpg
 
 markdown: kramdown
 highlighter: rouge
