@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docker basics every developer should know — Sanjay Parajuli</title>
+  <meta name="description" content="Containers demystified — from your first Dockerfile to multi-stage builds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Docker basics every developer should know | Sanjay Parajuli</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Docker basics every developer should know" />
+<meta name="author" content="Sanjay Parajuli" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Containers demystified — from your first Dockerfile to multi-stage builds." />
+<meta name="twitter:description" property="og:description" content="Containers demystified — from your first Dockerfile to multi-stage builds." />
+<link rel="canonical" href="http://localhost:4000/posts/docker-basics/" />
+<meta property="og:url" content="http://localhost:4000/posts/docker-basics/" />
+<meta property="og:site_name" content="Sanjay Parajuli" />
+<meta property="og:image" content="http://localhost:4000/assets/images/sanjay-parajuli.jpg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-06-05T00:00:00+05:45" />
+<meta property="article:modified_time" content="2026-06-05T00:00:00+05:45" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://localhost:4000/assets/images/sanjay-parajuli.jpg" />
+<meta name="twitter:title" content="Docker basics every developer should know" />
+<meta name="twitter:site" content="@" />
+<meta name="twitter:creator" content="@Sanjay Parajuli" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Sanjay Parajuli"},"dateModified":"2026-06-05T00:00:00+05:45","datePublished":"2026-06-05T00:00:00+05:45","description":"Containers demystified — from your first Dockerfile to multi-stage builds.","headline":"Docker basics every developer should know","image":"http://localhost:4000/assets/images/sanjay-parajuli.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/posts/docker-basics/"},"url":"http://localhost:4000/posts/docker-basics/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <!-- Google AdSense verification -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7180258193389705" crossorigin="anonymous"></script>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="/" class="nav-logo">Sanjay Parajuli</a>
+      <ul class="nav-links">
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/projects/" >Projects</a></li>
+        <li><a href="/about/" >About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <a href="/blog/" class="back-link">
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="14" height="14">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+  </svg>
+  Back to blog
+</a>
+
+<header class="post-header">
+  
+    <span class="tag tag-devops">DevOps</span>
+  
+  <h1>Docker basics every developer should know</h1>
+  <div class="post-meta">
+    <span>June 5, 2026</span>
+    <span class="meta-dot">·</span>
+    <span>2 min read</span>
+  </div>
+</header>
+
+<article class="prose">
+  <p>Docker is one of those tools that feels confusing until it suddenly clicks. Once it does, you’ll wonder how you ever shipped software without it.</p>
+
+<h2 id="what-is-a-container">What is a container?</h2>
+
+<p>A container packages your app and everything it needs — code, runtime, libraries — into a single unit that runs the same way everywhere. No more “works on my machine.”</p>
+
+<h2 id="your-first-dockerfile">Your first Dockerfile</h2>
+
+<div class="language-dockerfile highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">FROM</span><span class="s"> python:3.12-slim</span>
+
+<span class="k">WORKDIR</span><span class="s"> /app</span>
+
+<span class="k">COPY</span><span class="s"> requirements.txt .</span>
+<span class="k">RUN </span>pip <span class="nb">install</span> <span class="nt">--no-cache-dir</span> <span class="nt">-r</span> requirements.txt
+
+<span class="k">COPY</span><span class="s"> . .</span>
+
+<span class="k">CMD</span><span class="s"> ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]</span>
+</code></pre></div></div>
+
+<p>Build and run it:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker build <span class="nt">-t</span> my-app <span class="nb">.</span>
+docker run <span class="nt">-p</span> 8000:8000 my-app
+</code></pre></div></div>
+
+<h2 id="multi-stage-builds">Multi-stage builds</h2>
+
+<p>Multi-stage builds keep your final image small by separating the build environment from the runtime:</p>
+
+<div class="language-dockerfile highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Build stage</span>
+<span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">builder</span>
+<span class="k">WORKDIR</span><span class="s"> /app</span>
+<span class="k">COPY</span><span class="s"> requirements.txt .</span>
+<span class="k">RUN </span>pip <span class="nb">install</span> <span class="nt">--user</span> <span class="nt">-r</span> requirements.txt
+
+<span class="c"># Runtime stage</span>
+<span class="k">FROM</span><span class="s"> python:3.12-slim</span>
+<span class="k">WORKDIR</span><span class="s"> /app</span>
+<span class="k">COPY</span><span class="s"> --from=builder /root/.local /root/.local</span>
+<span class="k">COPY</span><span class="s"> . .</span>
+<span class="k">CMD</span><span class="s"> ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]</span>
+</code></pre></div></div>
+
+<h2 id="docker-compose-for-local-development">Docker Compose for local development</h2>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">services</span><span class="pi">:</span>
+  <span class="na">app</span><span class="pi">:</span>
+    <span class="na">build</span><span class="pi">:</span> <span class="s">.</span>
+    <span class="na">ports</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s2">"</span><span class="s">8000:8000"</span>
+    <span class="na">depends_on</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">db</span>
+    <span class="na">environment</span><span class="pi">:</span>
+      <span class="na">DATABASE_URL</span><span class="pi">:</span> <span class="s">postgresql://user:secret@db/mydb</span>
+
+  <span class="na">db</span><span class="pi">:</span>
+    <span class="na">image</span><span class="pi">:</span> <span class="s">postgres:16</span>
+    <span class="na">environment</span><span class="pi">:</span>
+      <span class="na">POSTGRES_PASSWORD</span><span class="pi">:</span> <span class="s">secret</span>
+      <span class="na">POSTGRES_DB</span><span class="pi">:</span> <span class="s">mydb</span>
+    <span class="na">volumes</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">postgres_data:/var/lib/postgresql/data</span>
+
+<span class="na">volumes</span><span class="pi">:</span>
+  <span class="na">postgres_data</span><span class="pi">:</span>
+</code></pre></div></div>
+
+<p>Run everything with <code class="language-plaintext highlighter-rouge">docker compose up</code>.</p>
+
+<h2 id="key-commands-to-remember">Key commands to remember</h2>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">docker ps</code> — list running containers</li>
+  <li><code class="language-plaintext highlighter-rouge">docker logs &lt;container&gt;</code> — view logs</li>
+  <li><code class="language-plaintext highlighter-rouge">docker exec -it &lt;container&gt; bash</code> — open a shell inside a running container</li>
+  <li><code class="language-plaintext highlighter-rouge">docker system prune</code> — clean up unused images and containers</li>
+</ul>
+
+</article>
+
+<hr class="divider" />
+
+<div class="author-card">
+  <img src="/assets/images/sanjay-parajuli.jpg" alt="Sanjay Parajuli" class="author-photo" />
+  <div>
+    <div class="author-name">Sanjay Parajuli</div>
+    <div class="author-bio">Software developer based in Kathmandu. Writing about AI, Python, web development, and open source.</div>
+  </div>
+</div>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Sanjay Parajuli</span>
+      <a href="http://localhost:4000">parajulisanjay.com.np</a>
+    </div>
+  </footer>
+</body>
+</html>
