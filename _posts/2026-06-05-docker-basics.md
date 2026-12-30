@@ -49,6 +49,7 @@ RUN pip install --user -r requirements.txt
 FROM python:3.12-slim
 WORKDIR /app
 COPY --from=builder /root/.local /root/.local
+ENV PATH=/root/.local/bin:$PATH
 COPY . .
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
@@ -69,6 +70,7 @@ services:
   db:
     image: postgres:16
     environment:
+      POSTGRES_USER: user
       POSTGRES_PASSWORD: secret
       POSTGRES_DB: mydb
     volumes:
@@ -85,4 +87,4 @@ Run everything with `docker compose up`.
 - `docker ps` — list running containers
 - `docker logs <container>` — view logs
 - `docker exec -it <container> bash` — open a shell inside a running container
-- `docker system prune` — clean up unused images and containers
+- `docker system prune` — remove stopped containers, unused networks, dangling images and build cache

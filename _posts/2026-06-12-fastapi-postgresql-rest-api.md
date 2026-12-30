@@ -3,7 +3,7 @@ layout: post
 title: "Building a REST API with FastAPI and PostgreSQL"
 date: 2026-06-12
 tags: [Python]
-excerpt: "A step-by-step guide to setting up a production-ready API with async support, database migrations, and automatic docs."
+excerpt: "A step-by-step guide to setting up a production-ready API with async support and automatic docs."
 ---
 
 FastAPI is one of the fastest-growing Python web frameworks, and for good reason. It gives you automatic OpenAPI docs, async support out of the box, and a type system that catches bugs before your tests do.
@@ -15,7 +15,9 @@ You'll need Python 3.10+, `pip`, and a running PostgreSQL instance. Spin one up 
 ```bash
 docker run -d \
   --name my-postgres \
+  -e POSTGRES_USER=user \
   -e POSTGRES_PASSWORD=secret \
+  -e POSTGRES_DB=mydb \
   -p 5432:5432 \
   postgres:16
 ```

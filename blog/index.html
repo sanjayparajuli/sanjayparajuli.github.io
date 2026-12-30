@@ -4,8 +4,8 @@ title: Blog
 ---
 
 <section class="hero">
-  <h1>Notes on AI and technology</h1>
-  <p>How AI is changing work, the economy and software.</p>
+  <h1>Notes on Python, backend and AI</h1>
+  <p>Practical guides to building and shipping software.</p>
 </section>
 
 {% if site.posts.size > 0 %}
@@ -60,7 +60,7 @@ title: Blog
   <p class="section-label">Browse by topic</p>
   <div class="topics">
     {% for tag in all_tags %}
-      <a href="#" class="topic-pill">{{ tag }}</a>
+      <span class="topic-pill">{{ tag }}</span>
     {% endfor %}
   </div>
 {% endif %}
